@@ -1648,6 +1648,13 @@
                                     <button onclick="removeFileFromGame('${g.id}', '${f.id}')" class="text-rose-400 hover:text-rose-300 ml-2">Remove</button>
                                 </div>
                             `).join('')}
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
         function confirmClearCatalog() {
             games = [];
             saveGames();
