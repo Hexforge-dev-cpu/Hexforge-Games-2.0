@@ -213,8 +213,8 @@
                     <button onclick="openChangePasswordModal()" class="px-3.5 py-2 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-slate-200 border border-slate-700 text-xs font-medium flex items-center gap-2 transition">
                         <i data-lucide="key-round" class="w-3.5 h-3.5 text-amber-400"></i> Change Password
                     </button>
-                    <button onclick="confirmResetDemoData()" class="px-3.5 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-medium flex items-center gap-2 transition">
-                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Demo Data
+                    <button onclick="confirmClearCatalog()" class="px-3.5 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-medium flex items-center gap-2 transition">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Clear All Games
                     </button>
                     <button onclick="lockAdminSession()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium flex items-center gap-2 transition">
                         <i data-lucide="lock" class="w-3.5 h-3.5"></i> Lock Console
@@ -672,9 +672,9 @@
 
     <script>
         // =========================================================================
-        // 1. STATE & DEFAULT CATALOG DATA
+        // 1. STATE & EMPTY INITIAL CATALOG
         // =========================================================================
-        const STORAGE_KEY_GAMES = 'hexforge_games_catalog_v1';
+        const STORAGE_KEY_GAMES = 'hexforge_games_catalog_v2';
         const STORAGE_KEY_PASS  = 'hexforge_admin_pass_v1';
         const DEFAULT_ADMIN_PASS = 'hexforge2026';
 
@@ -686,124 +686,7 @@
             rose:    { from: '#4c0519', via: '#be123c', to: '#f43f5e', badge: 'bg-rose-500/20 text-rose-300 border-rose-500/30', hex: '#fb7185' }
         };
 
-        const DEFAULT_GAMES = [
-            {
-                id: 'game-hexblade-protocol',
-                title: 'Hexblade Protocol',
-                tagline: 'Tactical cyber-samurai roguelike with procedural lattice arenas.',
-                description: 'Step into the neon-drenched underbelly of Sector 9. Hexblade Protocol blends frame-accurate melee deflections with deep deck-augmented cybernetics.\n\nIncludes full Windows & Linux standalone builds, lossless synthwave soundtrack archive, and custom arena modding documentation.',
-                genre: 'Action',
-                developer: 'Hexforge Studios',
-                version: 'v1.4.2',
-                theme: 'cyan',
-                coverImage: null,
-                featured: true,
-                hasFiles: true,
-                playableType: null,
-                activePlayers: 348,
-                downloads: 4820,
-                createdAt: Date.now() - 86400000 * 2,
-                files: [
-                    { id: 'f-101', name: 'HexbladeProtocol_v1.4.2_Win64.zip', platform: 'Windows 10/11', size: '642 MB', type: 'application/zip' },
-                    { id: 'f-102', name: 'HexbladeProtocol_v1.4.2_Linux.tar.gz', platform: 'Linux x86_64', size: '618 MB', type: 'application/gzip' },
-                    { id: 'f-103', name: 'Hexblade_Original_Soundtrack_FLAC.zip', platform: 'Bonus OST', size: '194 MB', type: 'application/zip' }
-                ],
-                reviews: [
-                    { id: 'r-1', author: 'KairoSynth', rating: 5, text: 'The parry windows feel razor sharp! That synthwave boss track in Act 3 is pure adrenaline.', date: '2 days ago', likes: 19 },
-                    { id: 'r-2', author: 'ValkyrieZero', rating: 4, text: 'Runs locked at 144fps on Linux out of the box. Would love an endless survival modifier next patch.', date: '1 day ago', likes: 8 }
-                ]
-            },
-            {
-                id: 'game-void-lattice',
-                title: 'Void Lattice: Web Arcade',
-                tagline: 'Zero-install browser reflex shooter inside an unstable quantum core.',
-                description: 'No downloads or installers needed—launch straight into your browser! Pilot a photonic interceptor inside a collapsing hexagonal reactor core, neutralize anomaly nodes, and climb the live studio leaderboard.\n\nDesigned specifically for instant web sessions on desktop and touchscreens.',
-                genre: 'Indie',
-                developer: 'Hexforge Studios',
-                version: 'v2.1.0-WEB',
-                theme: 'emerald',
-                coverImage: null,
-                featured: false,
-                hasFiles: false,
-                playableType: 'hex-breaker',
-                activePlayers: 512,
-                downloads: 0,
-                createdAt: Date.now() - 86400000 * 5,
-                files: [],
-                reviews: [
-                    { id: 'r-3', author: 'PixelDrifter', rating: 5, text: 'Insanely snappy for a browser game! Played it during lunch break and hit 4,200 points.', date: '3 days ago', likes: 24 }
-                ]
-            },
-            {
-                id: 'game-aether-tactics',
-                title: 'Aether Dominion',
-                tagline: 'Turn-based orbital fleet strategy & Dyson sphere engineering.',
-                description: 'Command modular star-fortresses across a shattered binary star system. Harvest solar plasma, negotiate fragile truces with rogue AI syndicates, and deploy kinetic rail-barrages across hexagonal star sectors.',
-                genre: 'Strategy',
-                developer: 'Hexforge Studios',
-                version: 'v1.1.0',
-                theme: 'amber',
-                coverImage: null,
-                featured: false,
-                hasFiles: true,
-                playableType: null,
-                activePlayers: 189,
-                downloads: 2310,
-                createdAt: Date.now() - 86400000 * 9,
-                files: [
-                    { id: 'f-201', name: 'AetherDominion_Setup_v1.1.0.exe', platform: 'Windows', size: '1.18 GB', type: 'application/octet-stream' },
-                    { id: 'f-202', name: 'AetherDominion_macOS_Universal.dmg', platform: 'macOS (Apple Silicon/Intel)', size: '1.22 GB', type: 'application/octet-stream' }
-                ],
-                reviews: [
-                    { id: 'r-4', author: 'GrandAdmiral_T', rating: 5, text: 'Finally a 4X space strategy game where fleet positioning actually matters every single turn.', date: '6 days ago', likes: 14 }
-                ]
-            },
-            {
-                id: 'game-cyber-reflex-grid',
-                title: 'Chrono Grid Overdrive',
-                tagline: 'Cloud-hosted neural speed trial. Playable directly in the storefront.',
-                description: 'Test your reaction speed against the Hexforge Neural Matrix. Zero file footprint—runs directly in our embedded WebGL/Canvas runtime with instant session tracking.',
-                genre: 'Action',
-                developer: 'Hexforge Studios',
-                version: 'v1.0.8-CLOUD',
-                theme: 'purple',
-                coverImage: null,
-                featured: false,
-                hasFiles: false,
-                playableType: 'cyber-reflex',
-                activePlayers: 274,
-                downloads: 0,
-                createdAt: Date.now() - 86400000 * 12,
-                files: [],
-                reviews: [
-                    { id: 'r-5', author: 'GlitchRunner', rating: 4, text: 'Great warm-up trainer before ranked matches. Cleanest UI on the platform.', date: '1 week ago', likes: 7 }
-                ]
-            },
-            {
-                id: 'game-hexforge-sdk',
-                title: 'HexTile Map & Shader Kit',
-                tagline: 'Open-source 2D/3D hexagonal terrain generator & GLSL shader pack.',
-                description: 'The exact internal toolset used by Hexforge Studios to craft procedural hexagonal worlds. Includes standalone Windows/Mac map exporter, JSON biome schemas, and 18 custom post-processing shaders.',
-                genre: 'Tools/Assets',
-                developer: 'Hexforge Tech',
-                version: 'v3.0.4',
-                theme: 'rose',
-                coverImage: null,
-                featured: false,
-                hasFiles: true,
-                playableType: null,
-                activePlayers: 96,
-                downloads: 6190,
-                createdAt: Date.now() - 86400000 * 15,
-                files: [
-                    { id: 'f-301', name: 'HexTile_Studio_v3.0.4_WinMac.zip', platform: 'Cross-Platform', size: '84 MB', type: 'application/zip' },
-                    { id: 'f-302', name: 'Hexforge_GLSL_Shaders_Pack.json', platform: 'Shader Source', size: '4.2 MB', type: 'application/json' }
-                ],
-                reviews: [
-                    { id: 'r-6', author: 'IndieDev_Sam', rating: 5, text: 'Saved me two weeks of math on axial hex coordinates. Absolute lifesaver!', date: '2 weeks ago', likes: 31 }
-                ]
-            }
-        ];
+        const DEFAULT_GAMES = [];
 
         // Application Runtime State
         let games = [];
@@ -836,12 +719,12 @@
                 if (savedGames) {
                     games = JSON.parse(savedGames);
                 } else {
-                    games = JSON.parse(JSON.stringify(DEFAULT_GAMES));
+                    games = [];
                     saveGames();
                 }
             } catch (e) {
                 console.error('Storage initialization error:', e);
-                games = JSON.parse(JSON.stringify(DEFAULT_GAMES));
+                games = [];
             }
 
             renderGenreFilters();
@@ -854,7 +737,7 @@
                 if (games.length === 0) return;
                 const randomIdx = Math.floor(Math.random() * games.length);
                 const delta = Math.floor(Math.random() * 5) - 2; // -2 to +2
-                games[randomIdx].activePlayers = Math.max(12, games[randomIdx].activePlayers + delta);
+                games[randomIdx].activePlayers = Math.max(0, games[randomIdx].activePlayers + delta);
                 updateNavbarStats();
                 if (activeModalGameId === games[randomIdx].id) {
                     const el = document.getElementById('modal-player-count');
@@ -930,7 +813,35 @@
         function renderHeroShowcase() {
             const container = document.getElementById('hero-showcase');
             if (games.length === 0) {
-                container.innerHTML = '';
+                container.innerHTML = `
+                    <div class="relative p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-8 overflow-hidden" style="background: linear-gradient(135deg, #082032 0%, #090d16 65%, #0e749033 100%);">
+                        <div class="space-y-4 max-w-2xl relative z-10">
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono font-bold uppercase tracking-wider bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+                                <i data-lucide="hexagon" class="w-3.5 h-3.5"></i> HEXFORGE PUBLISHING PLATFORM
+                            </div>
+                            <h1 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+                                Your Indie Game Storefront is Ready
+                            </h1>
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                                No games are currently published in the catalog. Open the Admin Console to deploy your first downloadable game build or browser-native title.
+                            </p>
+                            <div class="pt-1">
+                                <button onclick="handleAdminNavClick()" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-emerald-500 hover:from-cyan-400 hover:to-emerald-400 text-obsidian-950 font-bold text-sm shadow-lg shadow-cyan-500/20 transition inline-flex items-center gap-2">
+                                    <i data-lucide="shield-lock" class="w-4 h-4"></i>
+                                    Publish Your First Game
+                                </button>
+                            </div>
+                        </div>
+                        <div class="hidden sm:flex items-center justify-center shrink-0 relative z-10 pr-4">
+                            <svg viewBox="0 0 160 160" class="w-36 h-36 text-cyan-400/80 drop-shadow-[0_0_24px_rgba(6,182,212,0.3)]">
+                                <polygon points="80 8, 144 45, 144 115, 80 152, 16 115, 16 45" fill="rgba(6,182,212,0.08)" stroke="currentColor" stroke-width="3"/>
+                                <polygon points="80 34, 120 57, 120 103, 80 126, 40 103, 40 57" fill="none" stroke="#10b981" stroke-width="2" stroke-dasharray="6 4"/>
+                                <circle cx="80" cy="80" r="10" fill="#f59e0b"/>
+                            </svg>
+                        </div>
+                    </div>
+                `;
+                lucide.createIcons();
                 return;
             }
             const featured = games.find(g => g.featured) || games[0];
@@ -1049,9 +960,37 @@
             const empty = document.getElementById('empty-catalog');
             document.getElementById('catalog-count-label').textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'title' : 'titles'}`;
 
+            if (games.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                empty.innerHTML = `
+                    <div class="w-14 h-14 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center mx-auto">
+                        <i data-lucide="package-plus" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-white">No games published yet</h3>
+                    <p class="text-sm text-slate-400 max-w-md mx-auto">The storefront catalog is currently empty. Log into the Admin Portal to publish games, upload builds, or launch browser editions.</p>
+                    <button onclick="handleAdminNavClick()" class="mt-2 px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-obsidian-950 font-bold text-sm transition inline-flex items-center gap-2">
+                        <i data-lucide="shield-lock" class="w-4 h-4"></i> Open Admin Portal
+                    </button>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
             if (filtered.length === 0) {
                 grid.innerHTML = '';
                 empty.classList.remove('hidden');
+                empty.innerHTML = `
+                    <div class="w-14 h-14 rounded-2xl bg-slate-800/80 text-slate-400 flex items-center justify-center mx-auto">
+                        <i data-lucide="radar" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-white">No matching titles found</h3>
+                    <p class="text-sm text-slate-400 max-w-md mx-auto">Try adjusting your genre filter, release type filter, or search query.</p>
+                    <button onclick="resetFilters()" class="mt-2 px-4 py-2 rounded-xl bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-sm font-medium hover:bg-cyan-500/30 transition">
+                        Reset Filters
+                    </button>
+                `;
+                lucide.createIcons();
                 return;
             }
 
@@ -1430,7 +1369,7 @@
         // 7. RATINGS, REVIEWS & COMMENTS SYSTEM
         // =========================================================================
         function calculateAvgRating(game) {
-            if (!game.reviews || game.reviews.length === 0) return '5.0';
+            if (!game.reviews || game.reviews.length === 0) return '0.0';
             const sum = game.reviews.reduce((acc, r) => acc + Number(r.rating), 0);
             return (sum / game.reviews.length).toFixed(1);
         }
@@ -1622,9 +1561,10 @@
             const totalGames = games.length;
             const totalDownloads = games.reduce((sum, g) => sum + (Number(g.downloads) || 0), 0);
             const totalPlayers = games.reduce((sum, g) => sum + (Number(g.activePlayers) || 0), 0);
-            const avgGlobalRating = games.length 
-                ? (games.reduce((sum, g) => sum + parseFloat(calculateAvgRating(g)), 0) / games.length).toFixed(2)
-                : '5.00';
+            const ratedGames = games.filter(g => g.reviews && g.reviews.length > 0);
+            const avgGlobalRating = ratedGames.length 
+                ? (ratedGames.reduce((sum, g) => sum + parseFloat(calculateAvgRating(g)), 0) / ratedGames.length).toFixed(2)
+                : '0.00';
 
             document.getElementById('admin-analytics-grid').innerHTML = `
                 <div class="glass-panel rounded-2xl p-4 border border-slate-800">
@@ -1651,6 +1591,19 @@
 
             // Existing Catalog List
             const list = document.getElementById('admin-games-list');
+            if (games.length === 0) {
+                list.innerHTML = `
+                    <div class="rounded-2xl bg-obsidian-950/70 border border-slate-800/80 p-8 text-center space-y-2">
+                        <div class="w-10 h-10 rounded-xl bg-slate-800/80 text-slate-400 flex items-center justify-center mx-auto">
+                            <i data-lucide="folder-open" class="w-5 h-5"></i>
+                        </div>
+                        <div class="text-sm font-display font-bold text-slate-300">No Games in Catalog</div>
+                        <p class="text-xs text-slate-500">Use the publisher form on the left to add your first game release.</p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
             list.innerHTML = games.map(g => `
                 <div class="rounded-2xl bg-obsidian-950/90 border border-slate-800 p-4 space-y-3">
                     <div class="flex items-start justify-between gap-2">
@@ -1695,12 +1648,12 @@
                                     <button onclick="removeFileFromGame('${g.id}', '${f.id}')" class="text-rose-400 hover:text-rose-300 ml-2">Remove</button>
                                 </div>
                             `).join('')}
-                        </div>
-                    ` : ''}
-                </div>
-            `).join('');
-
-            lucide.createIcons();
+        function confirmClearCatalog() {
+            games = [];
+            saveGames();
+            renderAdminDashboard();
+            renderAllStorefront();
+            showToast('All games removed from the storefront catalog.', 'cyan');
         }
 
         function setPublishMode(mode) {
